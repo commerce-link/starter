@@ -44,6 +44,9 @@ public class CustomTokenRefreshFilter extends OncePerRequestFilter {
     @Value("${cognito.domain}")
     private String cognitoDomain;
 
+    @Value("${cognito.client-secret-name:cognito-client-secret}")
+    private String clientSecretName;
+
     private final OAuth2AuthorizedClientService authorizedClientService;
 
     private final SecretsManager secretsManager;
@@ -148,7 +151,7 @@ public class CustomTokenRefreshFilter extends OncePerRequestFilter {
 
     private String getClientSecret() {
         if (env.equals("prod")) {
-            return secretsManager.getSecret("cognito-client-secret");
+            return secretsManager.getSecret(clientSecretName);
         }
         return environmentProperty.getProperty("spring.security.oauth2.client.registration.cognito.client-secret");
     }
